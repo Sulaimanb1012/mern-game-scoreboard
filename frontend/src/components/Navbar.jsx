@@ -1,0 +1,48 @@
+import { Link, useNavigate } from "react-router-dom";
+
+export default function Navbar() {
+  const navigate = useNavigate();
+  const token = localStorage.getItem("token");
+
+  const logout = () => {
+    localStorage.removeItem("token");
+    navigate("/login");
+  };
+
+  return (
+    <div style={styles.nav}>
+      <Link to="/" style={styles.logo}>Game Scoreboard</Link>
+
+      <div style={styles.right}>
+        {!token ? (
+          <>
+            <Link to="/login">Login</Link>
+            <Link to="/register">Register</Link>
+          </>
+        ) : (
+          <button onClick={logout} style={styles.btn}>Logout</button>
+        )}
+      </div>
+    </div>
+  );
+}
+
+const styles = {
+  nav: {
+    display: "flex",
+    justifyContent: "space-between",
+    alignItems: "center",
+    padding: 16,
+    borderBottom: "1px solid #eee",
+  },
+  logo: { fontWeight: "bold", textDecoration: "none", color: "#111" },
+  right: { display: "flex", gap: 12, alignItems: "center" },
+  btn: {
+    padding: "8px 12px",
+    borderRadius: 10,
+    border: "none",
+    background: "#111",
+    color: "white",
+    cursor: "pointer",
+  },
+};
