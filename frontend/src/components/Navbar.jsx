@@ -14,10 +14,12 @@ export default function Navbar() {
       <Link to="/" style={styles.logo}>Game Scoreboard</Link>
 
       <div style={styles.right}>
+        <Link to="/leaderboard" style={styles.link}>Leaderboard</Link>
+
         {!token ? (
           <>
-            <Link to="/login">Login</Link>
-            <Link to="/register">Register</Link>
+            <Link to="/login" style={styles.link}>Login</Link>
+            <Link to="/register" style={styles.link}>Register</Link>
           </>
         ) : (
           <button onClick={logout} style={styles.btn}>Logout</button>
@@ -37,6 +39,7 @@ const styles = {
   },
   logo: { fontWeight: "bold", textDecoration: "none", color: "#111" },
   right: { display: "flex", gap: 12, alignItems: "center" },
+  link: { textDecoration: "none", color: "#111" }, 
   btn: {
     padding: "8px 12px",
     borderRadius: 10,

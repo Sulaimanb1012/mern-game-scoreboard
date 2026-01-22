@@ -3,6 +3,7 @@ import Navbar from "./components/Navbar";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
 import Dashboard from "./pages/Dashboard";
+import Leaderboard from "./pages/Leaderboard"; // ✅ toevoegen
 
 function ProtectedRoute({ children }) {
   const token = localStorage.getItem("token");
@@ -23,6 +24,10 @@ export default function App() {
             </ProtectedRoute>
           }
         />
+
+        {/* ✅ publiek leaderboard */}
+        <Route path="/leaderboard" element={<Leaderboard />} />
+
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
       </Routes>
