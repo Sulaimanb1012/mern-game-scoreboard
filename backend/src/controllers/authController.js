@@ -5,7 +5,7 @@ const createToken = (userId) => {
   return jwt.sign({ userId }, process.env.JWT_SECRET, { expiresIn: "7d" });
 };
 
-// REGISTER
+
 export const register = async (req, res) => {
   const { email, password } = req.body;
 

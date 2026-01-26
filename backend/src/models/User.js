@@ -9,14 +9,13 @@ const userSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
-userSchema.pre("save", async function (next) {
-  try {
-    if (!this.isModified("password")) return next();
+userSchema.pre('save', async function() {
+    if (!this.isModified('password')) {
+        return; 
+    }
+    
+    // Hash het wachtwoord
     this.password = await bcrypt.hash(this.password, 10);
-    return next();
-  } catch (err) {
-    return next(err);
-  }
 });
 
 
