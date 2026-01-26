@@ -1,15 +1,19 @@
 import Game from "../models/Game.js";
 import mongoose from "mongoose";
 
-// GET games van user
+
 export const getGames = async (req, res) => {
-  const games = await Game.find({ userId: req.user._id }).sort({
-    createdAt: -1,
-  });
-  res.status(200).json(games);
+  try {
+    const games = await Game.find({ userId: req.user._id }).sort({
+      createdAt: -1,
+    });
+    res.status(200).json(games);
+  } catch (err) {
+    res.status(500).json({ error: "Server error" });
+  }
 };
 
-// CREATE game
+
 export const createGame = async (req, res) => {
   const { gameName, score } = req.body;
 
@@ -26,7 +30,7 @@ export const createGame = async (req, res) => {
   }
 };
 
-// DELETE game
+
 export const deleteGame = async (req, res) => {
   const { id } = req.params;
 
@@ -44,4 +48,18 @@ export const deleteGame = async (req, res) => {
   }
 
   res.status(200).json(game);
+};
+
+
+export const getLeaderboard = async (req, res) => {
+  try {
+    const games = await Game.find({})
+      .sort({ score: -1, createdAt: -1 }) 
+      .limit(50)
+      .populate("userId", "email"); 
+
+    res.status(200).json(games);
+  } catch (err) {
+    res.status(500).json({ error: "Server error" });
+  }
 };
