@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { apiFetch } from "../api/client";
+import "../App.css";
 
 export default function Dashboard() {
   const [games, setGames] = useState([]);
