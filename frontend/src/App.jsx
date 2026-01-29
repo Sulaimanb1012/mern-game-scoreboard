@@ -25,7 +25,7 @@ export default function App() {
           }
         />
 
-        {/* ✅ publiek leaderboard */}
+        {/* ✅ publiek leaderboards */}
         <Route path="/leaderboard" element={<Leaderboard />} />
 
         <Route path="/login" element={<Login />} />

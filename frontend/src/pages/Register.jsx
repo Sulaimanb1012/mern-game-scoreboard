@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { apiFetch, setToken } from "../api/client";
-
+// Register pagina component
 export default function Register() {
   const navigate = useNavigate();
 

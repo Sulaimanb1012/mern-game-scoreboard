@@ -14,7 +14,7 @@ const PORT = process.env.PORT || 4000;
 app.use(cors());
 app.use(express.json());
 
-// routes
+// routess
 app.use("/api/auth", authRoutes);
 app.use("/api/games", gameRoutes);
 

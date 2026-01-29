@@ -14,7 +14,7 @@ userSchema.pre('save', async function() {
         return; 
     }
     
-    // Hash het wachtwoord
+    // Hash het wachtwoord test
     this.password = await bcrypt.hash(this.password, 10);
 });
 

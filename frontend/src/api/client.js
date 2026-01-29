@@ -1,5 +1,5 @@
 const API_URL = "http://localhost:4000";
-
+// API client functies
 export function getToken() {
   return localStorage.getItem("token");
 }
